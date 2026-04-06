@@ -1,0 +1,62 @@
+@model IEnumerable<FlightBookingCore.Models.ChuyenBay>
+@{
+    ViewData["Title"] = "Kết quả tìm kiếm";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">Kết quả tìm kiếm</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary">← Tìm kiếm lại</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <h4>Rất tiếc!</h4>
+            <p>Không tìm thấy chuyến bay nào phù hợp.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (var cb in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-light d-flex justify-content-between">
+                            <span class="fw-bold">Mã CB: @cb.MaChuyenBay</span>
+                            <span class="badge bg-success">Còn @cb.SoGheTrong ghế</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center align-items-center">
+                                <div class="col-5">
+                                    <h4 class="text-primary">@cb.MaSanBayDi</h4>
+                                    <p class="text-muted">@cb.NgayGioKhoiHanh.ToString("HH:mm")</p>
+                                </div>
+                                <div class="col-2">
+                                    <span style="font-size:2rem">✈️</span>
+                                </div>
+                                <div class="col-5">
+                                    <h4 class="text-primary">@cb.MaSanBayDen</h4>
+                                    <p class="text-muted">@cb.NgayGioKhoiHanh.AddHours(2).ToString("HH:mm")</p>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="text-muted mb-0">
+                                    📅 @cb.NgayGioKhoiHanh.ToString("dd/MM/yyyy")
+                                </p>
+                                <h4 class="text-danger fw-bold mb-0">
+                                    @cb.GiaVe.ToString("N0") VNĐ
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button class="btn btn-primary btn-lg w-100">🎫 Đặt vé ngay</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
